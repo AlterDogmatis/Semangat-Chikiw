@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Chikiw 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;1,400&family=Nunito:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:   #ff6eb4;
+      --rose:   #ff3d7f;
+      --peach:  #ffb347;
+      --lilac:  #c97cf7;
+      --mint:   #7cf7c2;
+      --deep:   #1a0030;
+      --mid:    #2d0060;
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: radial-gradient(ellipse at 50% 0%, #3a006e 0%, #1a0030 55%, #06001a 100%);
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      color: #fff;
+      position: relative;
+      cursor: default;
+    }
+
+    /* ═══════════════════════════════ STARS ═════════════════════════════ */
+    .stars {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .star {
+      position: absolute; border-radius: 50%;
+      background: #fff;
+      animation: twinkle var(--d) ease-in-out infinite alternate;
+    }
+    @keyframes twinkle {
+      from { opacity: 0.1; transform: scale(0.7); }
+      to   { opacity: 1;   transform: scale(1.2); }
+    }
+
+    /* ═══════════════════════════════ PETALS RAIN ═══════════════════════ */
+    .petals-container {
+      position: fixed; top: -80px; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1; overflow: hidden;
+    }
+    .petal {
+      position: absolute; top: -60px;
+      width: var(--pw); height: var(--ph);
+      background: var(--pc);
+      border-radius: 120% 0 120% 0;
+      opacity: 0.85;
+      animation: fall var(--fd) linear var(--fd2) infinite, sway var(--sw) ease-in-out infinite alternate;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-80px) rotate(var(--r0)) scale(1); opacity: 0; }
+      5%   { opacity: 0.9; }
+      95%  { opacity: 0.7; }
+      100% { transform: translateY(110vh) rotate(var(--r1)) scale(0.6); opacity: 0; }
+    }
+    @keyframes sway {
+      from { margin-left: 0; }
+      to   { margin-left: var(--sm); }
+    }
+
+    /* ═══════════════════════════════ MAIN SCENE ════════════════════════ */
+    .scene {
+      position: relative; z-index: 2;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 40px 20px;
+      gap: 0;
+    }
+
+    /* ═══════════════════════════════ TITLE ════════════════════════════ */
+    .title-block {
+      text-align: center; margin-bottom: 10px;
+      animation: floatIn 1.2s cubic-bezier(.2,.8,.3,1) both;
+    }
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(-40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .title-block h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      background: linear-gradient(120deg, #ffb6e6 0%, #ff6eb4 40%, #ffb347 80%, #c97cf7 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      filter: drop-shadow(0 0 18px #ff6eb488);
+      animation: shimmer 3s linear infinite;
+      background-size: 200%;
+    }
+    @keyframes shimmer {
+      0%   { background-position: 0%; }
+      100% { background-position: 200%; }
+    }
+    .title-block .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: #ffcbea;
+      margin-top: 6px;
+      opacity: 0;
+      animation: fadeUp 1s 0.8s ease both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ═══════════════════════════════ FLOWER GARDEN ═════════════════════ */
+    .garden {
+      display: flex; align-items: flex-end; justify-content: center;
+      gap: 0px; flex-wrap: nowrap;
+      width: min(700px, 96vw);
+      height: 280px; position: relative;
+      margin: 0 auto;
+    }
+
+    /* SVG flowers */
+    .flower-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      position: relative;
+      animation: sway-flower var(--sf) ease-in-out infinite alternate;
+      transform-origin: bottom center;
+    }
+    @keyframes sway-flower {
+      from { transform: rotate(var(--ra)); }
+      to   { transform: rotate(var(--rb)); }
+    }
+
+    .flower-svg {
+      animation: bobble var(--bb) ease-in-out infinite alternate;
+    }
+    @keyframes bobble {
+      from { transform: translateY(0) scale(1); }
+      to   { transform: translateY(-8px) scale(1.04); }
+    }
+
+    .stem {
+      width: var(--sw2);
+      height: var(--sh);
+      background: linear-gradient(to bottom, #4ecb71, #2d8a3a);
+      border-radius: 8px;
+      position: relative;
+    }
+    .stem::before {
+      content: '';
+      position: absolute;
+      width: calc(var(--sw2) * 1.8);
+      height: calc(var(--sh) * 0.28);
+      background: linear-gradient(90deg, #4ecb71, #3ab85c);
+      border-radius: 50% 50% 0 50%;
+      top: 38%;
+      left: 60%;
+      transform: rotate(-30deg);
+    }
+
+    /* ═══════════════════════════════ MESSAGE CARD ══════════════════════ */
+    .card {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255,110,180,0.35);
+      border-radius: 28px;
+      padding: 36px 42px;
+      max-width: 640px;
+      width: 92%;
+      text-align: center;
+      position: relative;
+      box-shadow:
+        0 0 60px rgba(255,110,180,0.12),
+        0 8px 40px rgba(0,0,0,0.4),
+        inset 0 1px 0 rgba(255,255,255,0.12);
+      animation: cardIn 1.4s 0.4s cubic-bezier(.2,.9,.3,1) both;
+      margin-top: 24px;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(60px) scale(0.92); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .card::before {
+      content: '';
+      position: absolute; inset: -2px; border-radius: 30px;
+      background: linear-gradient(135deg, #ff6eb488, #c97cf744, #ff6eb400);
+      z-index: -1;
+    }
+    .card .emoji-row {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+      animation: bounceEmoji 1.6s ease infinite alternate;
+      display: block;
+    }
+    @keyframes bounceEmoji {
+      from { transform: translateY(0) rotate(-4deg); }
+      to   { transform: translateY(-8px) rotate(4deg); }
+    }
+    .card h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      color: #ffb6e6;
+      margin-bottom: 18px;
+      line-height: 1.2;
+      filter: drop-shadow(0 0 10px #ff6eb4aa);
+    }
+    .card p {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      line-height: 1.85;
+      color: #ffe0f5;
+      margin-bottom: 10px;
+    }
+    .card p strong {
+      color: #ffb347;
+      font-style: italic;
+    }
+    .card .pin-text {
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-family: 'Dancing Script', cursive;
+      color: #c97cf7;
+      margin-top: 18px;
+      filter: drop-shadow(0 0 8px #c97cf7aa);
+      animation: pulse-text 2s ease-in-out infinite alternate;
+    }
+    @keyframes pulse-text {
+      from { opacity: 0.7; }
+      to   { opacity: 1; }
+    }
+
+    /* ═══════════════════════════════ BOWLING PIN ANIM ══════════════════ */
+    .bowling-scene {
+      display: flex; align-items: center; justify-content: center;
+      gap: 18px; margin: 28px 0 6px;
+      flex-wrap: wrap;
+    }
+    .pin-group {
+      display: flex; align-items: flex-end; gap: 5px;
+    }
+    .pin { display: flex; flex-direction: column; align-items: center; }
+    .pin-head {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: radial-gradient(circle at 38% 35%, #fff 0%, #ddd 60%, #bbb 100%);
+      box-shadow: 0 2px 6px #0005;
+    }
+    .pin-body {
+      width: 14px; height: 28px; margin-top: 1px;
+      background: linear-gradient(to bottom, #e8e8e8, #c0c0c0);
+      border-radius: 40% 40% 20% 20%;
+      box-shadow: 0 2px 4px #0004;
+      position: relative;
+    }
+    .pin-body::after {
+      content: '';
+      position: absolute;
+      top: 35%; left: 15%; right: 15%; height: 3px;
+      background: #ff3d7f88; border-radius: 2px;
+    }
+    .pin.fallen {
+      animation: fall-pin 0.5s var(--fd3) ease-out both, lie-there 2s var(--ld) ease-out both;
+      transform-origin: bottom center;
+    }
+    @keyframes fall-pin {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(90deg) translateX(10px); }
+    }
+    .ball {
+      font-size: 2.8rem;
+      animation: roll-ball 2s 0.5s ease-in-out infinite alternate;
+    }
+    @keyframes roll-ball {
+      from { transform: translateX(-30px) rotate(-180deg); }
+      to   { transform: translateX(30px) rotate(180deg); }
+    }
+
+    /* ═══════════════════════════════ SPARKLES ══════════════════════════ */
+    .sparkle {
+      position: fixed; pointer-events: none; z-index: 5;
+      animation: sparkle-fade var(--sd) ease-out forwards;
+    }
+    @keyframes sparkle-fade {
+      0%   { opacity: 1; transform: scale(1) translateY(0); }
+      100% { opacity: 0; transform: scale(0) translateY(-40px); }
+    }
+
+    /* ═══════════════════════════════ GLOWING ORB ═══════════════════════ */
+    .orb {
+      position: fixed; border-radius: 50%; pointer-events: none; z-index: 0;
+      filter: blur(80px);
+      animation: orb-drift var(--od) ease-in-out infinite alternate;
+    }
+    @keyframes orb-drift {
+      from { transform: translate(0, 0); opacity: 0.18; }
+      to   { transform: translate(var(--ox), var(--oy)); opacity: 0.35; }
+    }
+
+    footer {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.82rem;
+      color: rgba(255,182,230,0.4);
+      font-family: 'Nunito', sans-serif;
+    }
+  </style>
+</head>
+<body>
+
+<!-- GLOWING ORBS -->
+<div class="orb" style="width:400px;height:400px;background:#ff6eb4;top:-100px;left:-100px;--od:8s;--ox:60px;--oy:80px;"></div>
+<div class="orb" style="width:300px;height:300px;background:#c97cf7;bottom:-80px;right:-80px;--od:11s;--ox:-50px;--oy:-60px;"></div>
+<div class="orb" style="width:250px;height:250px;background:#ffb347;top:40%;left:60%;--od:9s;--ox:40px;--oy:-50px;"></div>
+
+<!-- STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- FALLING PETALS -->
+<div class="petals-container" id="petals"></div>
+
+<!-- MAIN SCENE -->
+<div class="scene">
+
+  <!-- TITLE -->
+  <div class="title-block">
+    <h1>Untuk Chikiw 🌸</h1>
+    <div class="subtitle">Dari taman bunga yang paling cantik untukmu ✨</div>
+  </div>
+
+  <!-- FLOWER GARDEN -->
+  <div class="garden" id="garden"></div>
+
+  <!-- MESSAGE CARD -->
+  <div class="card">
+    <span class="emoji-row">🌺 🎳 🌸</span>
+    <h2>Chikiw, Juara Terbaik!</h2>
+
+    <p>
+      Hari ini bowling-nya mungkin <strong>tidak berpihak padamu</strong>,<br/>
+      tapi semangat dan tawa Chikiw tetap jadi<br/>
+      <strong>bintang paling terang</strong> di arena itu! ⭐
+    </p>
+
+    <p>
+      Pinnya roboh bukan karena kamu lemah,<br/>
+      tapi karena mereka <strong>nggak kuat menahan kehebatanmu</strong> 😄<br/>
+      Kalah hari ini berarti <strong>menang yang lebih besar besok!</strong>
+    </p>
+
+    <!-- ANIMATED BOWLING SCENE -->
+    <div class="bowling-scene">
+      <div class="pin-group">
+        <div class="pin fallen" style="--fd3:0.8s;--ld:1.3s;">
+          <div class="pin-head"></div><div class="pin-body"></div>
+        </div>
+        <div class="pin fallen" style="--fd3:0.95s;--ld:1.45s;">
+          <div class="pin-head"></div><div class="pin-body"></div>
+        </div>
+        <div class="pin fallen" style="--fd3:1.1s;--ld:1.6s;">
+          <div class="pin-head"></div><div class="pin-body"></div>
+        </div>
+      </div>
+      <div class="ball">🎳</div>
+      <div class="pin-group">
+        <div class="pin fallen" style="--fd3:0.7s;--ld:1.2s;">
+          <div class="pin-head"></div><div class="pin-body"></div>
+        </div>
+        <div class="pin fallen" style="--fd3:1.0s;--ld:1.5s;">
+          <div class="pin-head"></div><div class="pin-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pin-text">
+      🎳 STRIKE berikutnya pasti milik Chikiw! 🎳<br/>
+      <span style="font-size:0.85em;color:#ffb6e6;">Tetap semangat & jangan lupa senyum ya~ 🌸</span>
+    </div>
+  </div>
+
+</div>
+
+<footer>Made with 💖 especially for Chikiw &nbsp;·&nbsp; Semangat terus!</footer>
+
+<script>
+// ─────────────────────────────────────────────────
+// STARS
+// ─────────────────────────────────────────────────
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.6;
+  s.style.cssText = `
+    left:${Math.random()*100}%;
+    top:${Math.random()*100}%;
+    width:${size}px;
+    height:${size}px;
+    --d:${1.5+Math.random()*3}s;
+    animation-delay:${Math.random()*4}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+// ─────────────────────────────────────────────────
+// FALLING PETALS
+// ─────────────────────────────────────────────────
+const petalsEl = document.getElementById('petals');
+const colors = ['#ff6eb4','#ff3d7f','#ffb347','#c97cf7','#ff9dcb','#ffd6f0','#e77fff','#ffaad5'];
+for (let i = 0; i < 45; i++) {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  const c = colors[Math.floor(Math.random()*colors.length)];
+  p.style.cssText = `
+    left:${Math.random()*100}%;
+    --pw:${8+Math.random()*14}px;
+    --ph:${6+Math.random()*10}px;
+    --pc:${c};
+    --fd:${6+Math.random()*10}s;
+    --fd2:${-Math.random()*12}s;
+    --sw:${2+Math.random()*3}s;
+    --sm:${(Math.random()-0.5)*120}px;
+    --r0:${Math.random()*360}deg;
+    --r1:${Math.random()*720}deg;
+    border-radius:${Math.random()>0.5?'120% 0 120% 0':'50% 50% 50% 0'};
+  `;
+  petalsEl.appendChild(p);
+}
+
+// ─────────────────────────────────────────────────
+// ANIMATED SVG FLOWERS
+// ─────────────────────────────────────────────────
+const gardenEl = document.getElementById('garden');
+
+const flowerData = [
+  { color:'#ff6eb4', center:'#ffb347', petals:8, size:55, stemH:120, stemW:7,  swA:-3, swB:4,  bb:2.5, delay:0 },
+  { color:'#c97cf7', center:'#fff',    petals:6, size:40, stemH:95,  stemW:6,  swA:-5, swB:3,  bb:3.2, delay:0.4 },
+  { color:'#ff3d7f', center:'#ffb6e6', petals:10,size:70, stemH:145, stemW:9,  swA:-2, swB:5,  bb:2.0, delay:0.1 },
+  { color:'#ffaad5', center:'#fff6aa', petals:7, size:48, stemH:110, stemW:7,  swA:-4, swB:4,  bb:2.8, delay:0.6 },
+  { color:'#7cf7c2', center:'#ffb347', petals:6, size:38, stemH:88,  stemW:5,  swA:-6, swB:2,  bb:3.5, delay:0.2 },
+  { color:'#ffd6f0', center:'#c97cf7', petals:8, size:52, stemH:118, stemW:7,  swA:-3, swB:5,  bb:2.3, delay:0.8 },
+  { color:'#ff6eb4', center:'#fff',    petals:5, size:36, stemH:82,  stemW:5,  swA:-5, swB:3,  bb:3.0, delay:0.3 },
+  { color:'#e77fff', center:'#ffb347', petals:9, size:62, stemH:135, stemW:8,  swA:-2, swB:4,  bb:2.2, delay:0.5 },
+  { color:'#ff9dcb', center:'#7cf7c2', petals:6, size:44, stemH:100, stemW:6,  swA:-4, swB:6,  bb:2.9, delay:0.7 },
+];
+
+flowerData.forEach((f, i) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'flower-wrap';
+  wrap.style.cssText = `
+    --sf:${2.5+Math.random()*2}s;
+    --ra:${f.swA}deg;
+    --rb:${f.swB}deg;
+    animation-delay:${i*0.15}s;
+    flex-shrink:0;
+  `;
+
+  // SVG flower
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('width', f.size);
+  svg.setAttribute('height', f.size);
+  svg.setAttribute('viewBox', '-50 -50 100 100');
+  svg.classList.add('flower-svg');
+  svg.style.cssText = `--bb:${f.bb}s; animation-delay:${f.delay}s;`;
+
+  // glow filter
+  const defs = document.createElementNS(ns,'defs');
+  const filt = document.createElementNS(ns,'filter');
+  filt.setAttribute('id',`glow${i}`);
+  const feBlur = document.createElementNS(ns,'feGaussianBlur');
+  feBlur.setAttribute('stdDeviation','3'); feBlur.setAttribute('result','blur');
+  const feMerge = document.createElementNS(ns,'feMerge');
+  ['blur','SourceGraphic'].forEach(r=>{
+    const mn=document.createElementNS(ns,'feMergeNode');
+    mn.setAttribute('in',r); feMerge.appendChild(mn);
+  });
+  filt.appendChild(feBlur); filt.appendChild(feMerge);
+  defs.appendChild(filt); svg.appendChild(defs);
+
+  const g = document.createElementNS(ns,'g');
+  g.setAttribute('filter',`url(#glow${i})`);
+
+  // petals
+  const angleStep = 360 / f.petals;
+  for (let p = 0; p < f.petals; p++) {
+    const angle = p * angleStep;
+    const petal = document.createElementNS(ns, 'ellipse');
+    petal.setAttribute('cx', '0');
+    petal.setAttribute('cy', '-28');
+    petal.setAttribute('rx', '11');
+    petal.setAttribute('ry', '20');
+    petal.setAttribute('fill', f.color);
+    petal.setAttribute('transform', `rotate(${angle})`);
+    petal.setAttribute('opacity', '0.92');
+    g.appendChild(petal);
+  }
+
+  // inner ring
+  for (let p = 0; p < f.petals; p++) {
+    const angle = p * angleStep + angleStep/2;
+    const petal = document.createElementNS(ns, 'ellipse');
+    petal.setAttribute('cx', '0');
+    petal.setAttribute('cy', '-17');
+    petal.setAttribute('rx', '7');
+    petal.setAttribute('ry', '12');
+    petal.setAttribute('fill', f.color);
+    petal.setAttribute('transform', `rotate(${angle})`);
+    petal.setAttribute('opacity', '0.65');
+    g.appendChild(petal);
+  }
+
+  // center
+  const circleOuter = document.createElementNS(ns,'circle');
+  circleOuter.setAttribute('r','14');
+  circleOuter.setAttribute('fill',f.center);
+  g.appendChild(circleOuter);
+  const circleInner = document.createElementNS(ns,'circle');
+  circleInner.setAttribute('r','8');
+  circleInner.setAttribute('fill','rgba(0,0,0,0.15)');
+  g.appendChild(circleInner);
+
+  svg.appendChild(g);
+
+  // stem
+  const stem = document.createElement('div');
+  stem.className = 'stem';
+  stem.style.cssText = `--sw2:${f.stemW}px; --sh:${f.stemH}px;`;
+
+  wrap.appendChild(svg);
+  wrap.appendChild(stem);
+  gardenEl.appendChild(wrap);
+});
+
+// ─────────────────────────────────────────────────
+// SPARKLE ON CLICK
+// ─────────────────────────────────────────────────
+const sparkleChars = ['✨','💖','🌸','⭐','💕','🌺','🎀','✿'];
+document.addEventListener('click', (e) => {
+  for (let i = 0; i < 7; i++) {
+    const sp = document.createElement('div');
+    sp.className = 'sparkle';
+    sp.style.cssText = `
+      left:${e.clientX + (Math.random()-0.5)*60}px;
+      top:${e.clientY + (Math.random()-0.5)*60}px;
+      font-size:${18+Math.random()*18}px;
+      --sd:${0.8+Math.random()*0.8}s;
+      animation-delay:${i*0.07}s;
+    `;
+    sp.textContent = sparkleChars[Math.floor(Math.random()*sparkleChars.length)];
+    document.body.appendChild(sp);
+    setTimeout(()=>sp.remove(), 1800);
+  }
+});
+</script>
+</body>
+</html>
